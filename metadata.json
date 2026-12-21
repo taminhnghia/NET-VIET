@@ -1,0 +1,6 @@
+{
+  "name": "VietKey Mini",
+  "description": "Bộ gõ tiếng Việt gọn nhẹ kiểu UniKey hỗ trợ Telex, VNI, nhiều bảng mã, kiểm tra chính tả, ghi nhớ từ hay dùng và tự động thêm dấu khi gõ tắt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
