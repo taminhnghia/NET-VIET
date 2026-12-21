@@ -1,0 +1,198 @@
+name: Build NetViet (Windows, macOS, Android)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Windows (.exe NSIS & Portable)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web bundle
+        shell: bash
+        env:
+          VITE_BASE: ./
+        run: npm run build
+
+      - name: Install Electron & icon tools
+        run: npm install --no-save electron electron-builder sharp
+
+      - name: Generate unified brand icons
+        run: node scripts/generate-icons.mjs
+
+      - name: Package Windows installers
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetViet-Windows
+          path: |
+            release/*.exe
+            release/*.blockmap
+          if-no-files-found: error
+
+  build-macos:
+    name: macOS (.dmg & .zip)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web bundle
+        env:
+          VITE_BASE: ./
+        run: npm run build
+
+      - name: Install Electron & icon tools
+        run: npm install --no-save electron electron-builder sharp
+
+      - name: Generate unified brand icons
+        run: node scripts/generate-icons.mjs
+
+      - name: Package macOS apps (arm64 + x64)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npx electron-builder --mac --arm64 --x64 --publish never
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetViet-macOS
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error
+
+  build-android:
+    name: Android (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web bundle
+        env:
+          VITE_BASE: ./
+        run: npm run build
+
+      - name: Install Capacitor & icon tools
+        run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android sharp
+
+      - name: Generate unified brand icons
+        run: node scripts/generate-icons.mjs
+
+      - name: Add and sync Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Apply unified launcher icons to Android
+        run: |
+          node --input-type=module -e "
+            import sharp from 'sharp';
+            import fs from 'fs';
+            import path from 'path';
+            const sizes = {
+              'mipmap-mdpi': 48,
+              'mipmap-hdpi': 72,
+              'mipmap-xhdpi': 96,
+              'mipmap-xxhdpi': 144,
+              'mipmap-xxxhdpi': 192
+            };
+            const resDir = 'android/app/src/main/res';
+            for (const [folder, size] of Object.entries(sizes)) {
+              const dir = path.join(resDir, folder);
+              fs.mkdirSync(dir, { recursive: true });
+              await sharp('public/favicon.svg', { density: 300 }).resize(size, size).png().toFile(path.join(dir, 'ic_launcher.png'));
+              await sharp('public/favicon.svg', { density: 300 }).resize(size, size).png().toFile(path.join(dir, 'ic_launcher_foreground.png'));
+              const circleMask = Buffer.from('<svg width=\"' + size + '\" height=\"' + size + '\"><circle cx=\"' + (size/2) + '\" cy=\"' + (size/2) + '\" r=\"' + (size/2) + '\" fill=\"#fff\"/></svg>');
+              await sharp('public/favicon.svg', { density: 300 }).resize(size, size).composite([{ input: circleMask, blend: 'dest-in' }]).png().toFile(path.join(dir, 'ic_launcher_round.png'));
+            }
+          "
+
+      - name: Build Android debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK cleanly
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/NetViet-Android-debug.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetViet-Android
+          path: release/NetViet-Android-debug.apk
+          if-no-files-found: error
+
+  release:
+    name: Create GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-windows, build-macos, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-artifacts
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-artifacts/NetViet-Windows/*
+            dist-artifacts/NetViet-macOS/*
+            dist-artifacts/NetViet-Android/*
+          generate_release_notes: true

@@ -1,13 +1,17 @@
 {
-  "name": "react-example",
+  "name": "netviet",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "NétViệt — Bộ gõ tiếng Việt gọn nhẹ cho văn phòng (vinaoffice.asia)",
+  "author": "vinaoffice.asia",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:desktop": "VITE_BASE=./ vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist server.js release",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
