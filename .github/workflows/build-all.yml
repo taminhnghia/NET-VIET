@@ -7,13 +7,46 @@ on:
   pull_request:
     branches: [main, master]
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Phiên bản build (vd: 1.0.1). Để trống sẽ lấy từ package.json hoặc git tag.'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
 
 jobs:
+  resolve-version:
+    name: Resolve app version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      version_code: ${{ steps.ver.outputs.version_code }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        run: |
+          INPUT_VER="${{ github.event.inputs.version }}"
+          if [ -n "$INPUT_VER" ]; then
+            RAW_VER="${INPUT_VER#v}"
+          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            RAW_VER="${GITHUB_REF#refs/tags/v}"
+          else
+            RAW_VER="$(node -p "require('./package.json').version")"
+          fi
+          # Convert semver (e.g. 1.2.3) -> Android integer versionCode (10203)
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${RAW_VER%%-*}"
+          MAJOR=${MAJOR:-1}; MINOR=${MINOR:-0}; PATCH=${PATCH:-0}
+          VERSION_CODE=$(( MAJOR * 10000 + MINOR * 100 + PATCH ))
+          echo "version=${RAW_VER}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "Resolved NétViệt version: v${RAW_VER} (versionCode=${VERSION_CODE})"
+
   build-windows:
-    name: Windows (.exe NSIS & Portable)
+    name: Windows v${{ needs.resolve-version.outputs.version }} (.exe)
+    needs: resolve-version
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -25,6 +58,10 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Apply version to package.json
+        shell: bash
+        run: npm version "${{ needs.resolve-version.outputs.version }}" --no-git-tag-version --allow-same-version
+
       - name: Install dependencies
         run: npm install
 
@@ -32,6 +69,7 @@ jobs:
         shell: bash
         env:
           VITE_BASE: ./
+          APP_VERSION: ${{ needs.resolve-version.outputs.version }}
         run: npm run build
 
       - name: Install Electron & icon tools
@@ -48,14 +86,15 @@ jobs:
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: NetViet-Windows
+          name: NetViet-Windows-v${{ needs.resolve-version.outputs.version }}
           path: |
             release/*.exe
             release/*.blockmap
           if-no-files-found: error
 
   build-macos:
-    name: macOS (.dmg & .zip)
+    name: macOS v${{ needs.resolve-version.outputs.version }} (.dmg/.zip)
+    needs: resolve-version
     runs-on: macos-latest
     steps:
       - name: Checkout repository
@@ -67,12 +106,16 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Apply version to package.json
+        run: npm version "${{ needs.resolve-version.outputs.version }}" --no-git-tag-version --allow-same-version
+
       - name: Install dependencies
         run: npm install
 
       - name: Build web bundle
         env:
           VITE_BASE: ./
+          APP_VERSION: ${{ needs.resolve-version.outputs.version }}
         run: npm run build
 
       - name: Install Electron & icon tools
@@ -89,14 +132,15 @@ jobs:
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: NetViet-macOS
+          name: NetViet-macOS-v${{ needs.resolve-version.outputs.version }}
           path: |
             release/*.dmg
             release/*.zip
           if-no-files-found: error
 
   build-android:
-    name: Android (.apk)
+    name: Android v${{ needs.resolve-version.outputs.version }} (.apk)
+    needs: resolve-version
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -114,12 +158,16 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Apply version to package.json
+        run: npm version "${{ needs.resolve-version.outputs.version }}" --no-git-tag-version --allow-same-version
+
       - name: Install dependencies
         run: npm install
 
       - name: Build web bundle
         env:
           VITE_BASE: ./
+          APP_VERSION: ${{ needs.resolve-version.outputs.version }}
         run: npm run build
 
       - name: Install Capacitor & icon tools
@@ -134,6 +182,11 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Stamp Android versionName and versionCode
+        run: |
+          sed -i 's/versionName "[^"]*"/versionName "${{ needs.resolve-version.outputs.version }}"/g' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode ${{ needs.resolve-version.outputs.version_code }}/g' android/app/build.gradle
 
       - name: Apply unified launcher icons to Android
         run: |
@@ -165,22 +218,22 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Rename APK cleanly
+      - name: Rename APK with version
         run: |
           mkdir -p release
-          cp android/app/build/outputs/apk/debug/app-debug.apk release/NetViet-Android-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release/NetViet-Android-v${{ needs.resolve-version.outputs.version }}.apk"
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NetViet-Android
-          path: release/NetViet-Android-debug.apk
+          name: NetViet-Android-v${{ needs.resolve-version.outputs.version }}
+          path: release/NetViet-Android-v${{ needs.resolve-version.outputs.version }}.apk
           if-no-files-found: error
 
   release:
-    name: Create GitHub Release
+    name: Publish Release v${{ needs.resolve-version.outputs.version }}
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build-windows, build-macos, build-android]
+    needs: [resolve-version, build-windows, build-macos, build-android]
     runs-on: ubuntu-latest
     steps:
       - name: Download all artifacts
@@ -191,8 +244,9 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: NétViệt v${{ needs.resolve-version.outputs.version }}
           files: |
-            dist-artifacts/NetViet-Windows/*
-            dist-artifacts/NetViet-macOS/*
-            dist-artifacts/NetViet-Android/*
+            dist-artifacts/NetViet-Windows-v${{ needs.resolve-version.outputs.version }}/*
+            dist-artifacts/NetViet-macOS-v${{ needs.resolve-version.outputs.version }}/*
+            dist-artifacts/NetViet-Android-v${{ needs.resolve-version.outputs.version }}/*
           generate_release_notes: true

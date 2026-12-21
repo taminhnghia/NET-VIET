@@ -268,6 +268,11 @@ export const Taskbar: React.FC<TaskbarProps> = ({
               <BookOpen className="w-3.5 h-3.5 text-slate-500" />
               <span>{isVi ? 'Hướng dẫn gõ nhanh' : 'Quick typing guide'}</span>
             </button>
+
+            <div className="mt-1.5 pt-1.5 px-3.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400 tabular-nums">
+              <span>NétViệt</span>
+              <span className="font-mono">v{__APP_VERSION__}</span>
+            </div>
           </div>
         )}
       </footer>

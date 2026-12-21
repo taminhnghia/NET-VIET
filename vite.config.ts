@@ -4,9 +4,14 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'package.json'), 'utf-8'));
+
 export default defineConfig(() => {
   return {
     base: process.env.VITE_BASE || '/',
+    define: {
+      __APP_VERSION__: JSON.stringify(process.env.APP_VERSION || pkg.version || '1.0.0'),
+    },
     plugins: [
       react(),
       tailwindcss(),

@@ -141,7 +141,10 @@ export const GuideModal: React.FC<GuideModalProps> = ({ open, isVi, onClose }) =
           </div>
         </div>
 
-        <div className="px-5 py-3 border-t border-slate-200 bg-[#F8FAFC] flex justify-end">
+        <div className="px-5 py-3 border-t border-slate-200 bg-[#F8FAFC] flex items-center justify-between gap-2">
+          <span className="text-[11px] text-slate-500 font-mono tabular-nums">
+            NétViệt v{__APP_VERSION__} · vinaoffice.asia
+          </span>
           <button
             type="button"
             onClick={onClose}

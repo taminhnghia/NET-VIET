@@ -187,7 +187,9 @@ export const BrandKitPanel: React.FC<BrandKitPanelProps> = ({ isVi }) => {
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
         <div>
           <h1 className="font-display text-sm font-semibold text-slate-900">
-            {isVi ? 'Hệ thống nhận diện NétViệt — Office Blue' : 'NétViệt Brand System — Office Blue'}
+            {isVi
+              ? `Hệ thống nhận diện NétViệt · v${__APP_VERSION__}`
+              : `NétViệt Brand System · v${__APP_VERSION__}`}
           </h1>
           <p className="text-[11px] text-slate-500 mt-0.5">
             {isVi

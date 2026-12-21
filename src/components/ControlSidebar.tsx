@@ -238,6 +238,11 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             </button>
           </div>
         )}
+
+        <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400 tabular-nums">
+          <span>NétViệt · vinaoffice.asia</span>
+          <span className="font-mono">v{__APP_VERSION__}</span>
+        </div>
       </div>
     </aside>
   );
