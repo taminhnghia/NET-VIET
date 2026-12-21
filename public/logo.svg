@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="nv-logo-grad" x1="14" y1="10" x2="84" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 10H64L84 30V80C84 85.5228 79.5228 90 74 90H22C16.4772 90 12 85.5228 12 80V20C12 14.4772 16.4772 10 22 10Z" fill="url(#nv-logo-grad)"/>
+  <path d="M64 10V24C64 27.3137 66.6863 30 70 30H84L64 10Z" fill="#93C5FD"/>
+  <path d="M49.5 28H59L51 40H42.5L49.5 28Z" fill="#FFFFFF"/>
+  <path d="M26 44H37.2L48 67.5L58.8 44H70L53.2 78H42.8L26 44Z" fill="#FFFFFF"/>
+</svg>

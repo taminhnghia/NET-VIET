@@ -47,7 +47,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             onClick={() => onUpdateSettings({ vietnameseMode: true })}
             className={`h-7 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer ${
               settings.vietnameseMode
-                ? 'bg-[#0F766E] text-white'
+                ? 'bg-[#1D4ED8] text-white'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -75,7 +75,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             <button
               type="button"
               onClick={onOpenGuide}
-              className="text-[11px] font-medium text-[#0F766E] hover:text-[#115E59] flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-medium text-[#1D4ED8] hover:text-[#1E40AF] flex items-center gap-1 cursor-pointer"
             >
               <BookOpen className="w-3 h-3" />
               <span>{t.guideBtn}</span>
@@ -91,7 +91,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
                   onClick={() => onUpdateSettings({ inputMethod: item.value })}
                   className={`h-7 px-2 rounded-lg border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'border-[#0F766E] bg-teal-50/70 text-[#0F766E] font-semibold'
+                      ? 'border-[#1D4ED8] bg-blue-50/70 text-[#1D4ED8] font-semibold'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -111,7 +111,7 @@ export const ControlSidebar: React.FC<ControlSidebarProps> = ({
             id="nv-charset"
             value={settings.charset}
             onChange={(e) => onUpdateSettings({ charset: e.target.value as Charset })}
-            className="w-full h-7 px-2 text-xs font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-[#0F766E] cursor-pointer"
+            className="w-full h-7 px-2 text-xs font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:border-[#1D4ED8] cursor-pointer"
           >
             {CHARSET_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -266,7 +266,7 @@ const SwitchRow: React.FC<SwitchRowProps> = ({ label, checked, onChange, disable
     </span>
     <span
       className={`relative inline-flex h-4 w-7 shrink-0 rounded-full transition-colors duration-150 ${
-        checked ? 'bg-[#0F766E]' : 'bg-slate-200'
+        checked ? 'bg-[#1D4ED8]' : 'bg-slate-200'
       }`}
     >
       <span

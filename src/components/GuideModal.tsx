@@ -73,7 +73,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ open, isVi, onClose }) =
                   {TONE_ROWS.map((row) => (
                     <tr key={row.mark} className="hover:bg-slate-50/70">
                       <td className="py-2 px-3 font-medium text-slate-900">{row.mark}</td>
-                      <td className="py-2 px-3 font-mono font-semibold text-[#0F766E]">{row.telex}</td>
+                      <td className="py-2 px-3 font-mono font-semibold text-[#1D4ED8]">{row.telex}</td>
                       <td className="py-2 px-3 font-mono font-semibold text-slate-800">{row.vni}</td>
                       <td className="py-2 px-3 font-mono text-slate-600">{row.viqr}</td>
                       <td className="py-2 px-3 font-mono text-slate-600">{row.example}</td>
@@ -104,7 +104,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ open, isVi, onClose }) =
                   {VOWEL_ROWS.map((row) => (
                     <tr key={row.char} className="hover:bg-slate-50/70">
                       <td className="py-2 px-3 font-medium text-slate-900">{row.char}</td>
-                      <td className="py-2 px-3 font-mono font-semibold text-[#0F766E]">{row.telex}</td>
+                      <td className="py-2 px-3 font-mono font-semibold text-[#1D4ED8]">{row.telex}</td>
                       <td className="py-2 px-3 font-mono font-semibold text-slate-800">{row.vni}</td>
                       <td className="py-2 px-3 font-mono text-slate-600">{row.viqr}</td>
                       <td className="py-2 px-3 font-mono text-slate-600">{row.example}</td>
@@ -145,7 +145,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ open, isVi, onClose }) =
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-semibold hover:bg-[#115E59] transition-colors cursor-pointer"
+            className="px-4 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-[#1E40AF] transition-colors cursor-pointer"
           >
             {isVi ? 'Đã hiểu' : 'Got it'}
           </button>

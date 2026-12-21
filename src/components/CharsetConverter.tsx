@@ -142,7 +142,7 @@ export const CharsetConverter: React.FC<CharsetConverterProps> = ({
               setStripAccents(next);
               runConvert(inputText, sourceCharset, targetCharset, next, caseMode);
             }}
-            className="w-3.5 h-3.5 accent-[#0F766E] cursor-pointer"
+            className="w-3.5 h-3.5 accent-[#1D4ED8] cursor-pointer"
           />
           <span>{isVi ? 'Loại bỏ dấu tiếng Việt' : 'Remove Vietnamese diacritics'}</span>
         </label>
@@ -178,7 +178,7 @@ export const CharsetConverter: React.FC<CharsetConverterProps> = ({
                 setInputText(defaultSourceText);
                 runConvert(defaultSourceText, sourceCharset, targetCharset, stripAccents, caseMode);
               }}
-              className="text-[#0F766E] hover:text-[#115E59] font-medium cursor-pointer"
+              className="text-[#1D4ED8] hover:text-[#1E40AF] font-medium cursor-pointer"
             >
               {isVi ? 'Lấy từ vùng soạn thảo' : 'Load from notepad'}
             </button>
@@ -199,7 +199,7 @@ export const CharsetConverter: React.FC<CharsetConverterProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className="text-[#0F766E] hover:text-[#115E59] font-medium flex items-center gap-1 cursor-pointer"
+              className="text-[#1D4ED8] hover:text-[#1E40AF] font-medium flex items-center gap-1 cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? (isVi ? 'Đã chép' : 'Copied') : isVi ? 'Sao chép' : 'Copy'}</span>
@@ -218,7 +218,7 @@ export const CharsetConverter: React.FC<CharsetConverterProps> = ({
         <button
           type="button"
           onClick={() => runConvert()}
-          className="h-9 px-4 rounded-lg bg-[#0F766E] text-white text-xs font-semibold hover:bg-[#115E59] transition-colors flex items-center gap-1.5 cursor-pointer"
+          className="h-9 px-4 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-[#1E40AF] transition-colors flex items-center gap-1.5 cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>{isVi ? 'Chuyển mã ngay' : 'Convert now'}</span>

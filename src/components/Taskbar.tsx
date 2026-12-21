@@ -5,10 +5,10 @@ import {
   SlidersHorizontal,
   ArrowLeftRight,
   BookOpen,
-  PanelLeft,
 } from 'lucide-react';
 import type { Charset, ImeSettings, InputMethod, WorkspaceTab } from '../types/ime';
 import { CHARSET_OPTIONS } from '../engine/charsets';
+import { BrandMark } from './BrandMark';
 
 interface TaskbarProps {
   settings: ImeSettings;
@@ -83,7 +83,7 @@ export const Taskbar: React.FC<TaskbarProps> = ({
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
           }`}
         >
-          <PanelLeft className="w-3 h-3 text-[#0F766E] shrink-0" />
+          <BrandMark variant="favicon" size={16} className="shrink-0" />
           <span>NétViệt</span>
         </button>
 
@@ -104,7 +104,7 @@ export const Taskbar: React.FC<TaskbarProps> = ({
           }
           className={`h-6.5 px-2 rounded-lg text-[11px] font-bold tracking-tight transition-all active:scale-95 flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
             settings.vietnameseMode
-              ? 'bg-[#0F766E] text-white hover:bg-[#115E59]'
+              ? 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF]'
               : 'bg-slate-800 text-white hover:bg-slate-900'
           }`}
         >
@@ -167,7 +167,7 @@ export const Taskbar: React.FC<TaskbarProps> = ({
               >
                 <span>{method === 'SimpleTelex' ? 'Simple Telex' : method}</span>
                 {settings.inputMethod === method && (
-                  <Check className="w-3.5 h-3.5 text-[#0F766E]" />
+                  <Check className="w-3.5 h-3.5 text-[#1D4ED8]" />
                 )}
               </button>
             ))}
@@ -189,7 +189,7 @@ export const Taskbar: React.FC<TaskbarProps> = ({
               >
                 <span>{opt.label}</span>
                 {settings.charset === opt.value && (
-                  <Check className="w-3.5 h-3.5 text-[#0F766E]" />
+                  <Check className="w-3.5 h-3.5 text-[#1D4ED8]" />
                 )}
               </button>
             ))}
@@ -202,7 +202,7 @@ export const Taskbar: React.FC<TaskbarProps> = ({
               className="w-full px-3.5 py-1.5 hover:bg-slate-50 flex items-center justify-between cursor-pointer"
             >
               <span>{isVi ? 'Kiểm tra chính tả' : 'Spell check'}</span>
-              {settings.spellCheck && <Check className="w-3.5 h-3.5 text-[#0F766E]" />}
+              {settings.spellCheck && <Check className="w-3.5 h-3.5 text-[#1D4ED8]" />}
             </button>
             <button
               type="button"
@@ -212,7 +212,7 @@ export const Taskbar: React.FC<TaskbarProps> = ({
               className="w-full px-3.5 py-1.5 hover:bg-slate-50 flex items-center justify-between cursor-pointer"
             >
               <span>{isVi ? 'Tự thêm dấu khi gõ tắt' : 'Auto-accent shorthand'}</span>
-              {settings.autoAccentShorthand && <Check className="w-3.5 h-3.5 text-[#0F766E]" />}
+              {settings.autoAccentShorthand && <Check className="w-3.5 h-3.5 text-[#1D4ED8]" />}
             </button>
             <button
               type="button"
@@ -222,7 +222,7 @@ export const Taskbar: React.FC<TaskbarProps> = ({
               className="w-full px-3.5 py-1.5 hover:bg-slate-50 flex items-center justify-between cursor-pointer"
             >
               <span>{isVi ? 'Ghi nhớ từ hay dùng' : 'Word memory'}</span>
-              {settings.rememberFrequentWords && <Check className="w-3.5 h-3.5 text-[#0F766E]" />}
+              {settings.rememberFrequentWords && <Check className="w-3.5 h-3.5 text-[#1D4ED8]" />}
             </button>
 
             <div className="my-1.5 border-t border-slate-100" />

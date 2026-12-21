@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="nv-grad" x1="12" y1="8" x2="88" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#nv-grad)"/>
+  <path d="M72 0H78C90.15 0 100 9.85 100 22V28L72 0Z" fill="#60A5FA" fill-opacity="0.45"/>
+  <path d="M72 0V20C72 24.4183 75.5817 28 80 28H100L72 0Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  <path d="M51 19H62.5L52.5 34H42L51 19Z" fill="#FFFFFF"/>
+  <path d="M23 39H36.5L50 67.5L63.5 39H77L56.5 81H43.5L23 39Z" fill="#FFFFFF"/>
+</svg>

@@ -405,7 +405,7 @@ export const TypingPad: React.FC<TypingPadProps> = ({
                   : `Simulated ${settings.inputMethod} + macro + auto-restore`
               )
             }
-            className="h-7 px-2.5 rounded-lg text-xs font-medium text-[#0F766E] bg-teal-50/80 hover:bg-teal-100/80 transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-50"
+            className="h-7 px-2.5 rounded-lg text-xs font-medium text-[#1D4ED8] bg-blue-50/80 hover:bg-blue-100/80 transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-50"
           >
             <Play className="w-3 h-3 shrink-0" />
             <span>{isVi ? 'Gõ thử tự động' : 'Demo typing'}</span>
@@ -453,7 +453,7 @@ export const TypingPad: React.FC<TypingPadProps> = ({
                 onClick={() => applySuggestion(item.phrase)}
                 className={`px-2.5 py-0.5 rounded-md text-xs transition-colors flex items-center gap-1 cursor-pointer ${
                   idx === 0
-                    ? 'bg-[#0F766E] text-white font-medium hover:bg-[#115E59]'
+                    ? 'bg-[#1D4ED8] text-white font-medium hover:bg-[#1E40AF]'
                     : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
                 }`}
               >
@@ -475,7 +475,7 @@ export const TypingPad: React.FC<TypingPadProps> = ({
         )}
 
         {latestFeedback && settings.showFeedbackToast && (
-          <span className="text-[11px] font-medium text-[#0F766E] whitespace-nowrap">
+          <span className="text-[11px] font-medium text-[#1D4ED8] whitespace-nowrap">
             {latestFeedback.message}
           </span>
         )}
@@ -517,7 +517,7 @@ export const TypingPad: React.FC<TypingPadProps> = ({
             <button
               type="button"
               onClick={() => handleCopy(encodedPreview, 'encoded')}
-              className="text-xs font-medium text-[#0F766E] hover:text-[#115E59] flex items-center gap-1 cursor-pointer"
+              className="text-xs font-medium text-[#1D4ED8] hover:text-[#1E40AF] flex items-center gap-1 cursor-pointer"
             >
               {copiedEncoded ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>
@@ -581,7 +581,7 @@ export const TypingPad: React.FC<TypingPadProps> = ({
                             key={sug}
                             type="button"
                             onClick={() => applySpellFix(issue, sug)}
-                            className="px-2 py-0.5 rounded-md bg-white border border-slate-300 text-slate-800 font-medium hover:border-[#0F766E] hover:text-[#0F766E] transition-colors cursor-pointer"
+                            className="px-2 py-0.5 rounded-md bg-white border border-slate-300 text-slate-800 font-medium hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors cursor-pointer"
                           >
                             {sug}
                           </button>

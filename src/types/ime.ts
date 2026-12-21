@@ -9,7 +9,7 @@ export type InputMethod = 'Telex' | 'VNI' | 'SimpleTelex' | 'VIQR';
 
 export type SwitchKey = 'CTRL_SHIFT' | 'ALT_Z';
 
-export type WorkspaceTab = 'editor' | 'memory' | 'macros' | 'converter';
+export type WorkspaceTab = 'editor' | 'memory' | 'macros' | 'converter' | 'brand';
 
 export interface ImeSettings {
   vietnameseMode: boolean; // true = V, false = E

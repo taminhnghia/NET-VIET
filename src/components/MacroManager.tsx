@@ -93,18 +93,18 @@ export const MacroManager: React.FC<MacroManagerProps> = ({
             value={trigger}
             onChange={(e) => setTrigger(e.target.value)}
             placeholder={isVi ? 'Gõ tắt (vd: dc)' : 'Trigger (e.g. dc)'}
-            className="h-9 px-3 rounded-lg bg-white border border-slate-300 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600/25 focus:border-[#0F766E]"
+            className="h-9 px-3 rounded-lg bg-white border border-slate-300 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/25 focus:border-[#1D4ED8]"
           />
           <input
             type="text"
             value={replacement}
             onChange={(e) => setReplacement(e.target.value)}
             placeholder={isVi ? 'Thay thế bằng (vd: được)' : 'Replacement (e.g. được)'}
-            className="h-9 px-3 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600/25 focus:border-[#0F766E]"
+            className="h-9 px-3 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/25 focus:border-[#1D4ED8]"
           />
           <button
             type="submit"
-            className="h-9 px-4 rounded-lg bg-[#0F766E] text-white text-xs font-semibold hover:bg-[#115E59] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="h-9 px-4 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-[#1E40AF] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{isVi ? 'Thêm' : 'Add'}</span>
@@ -122,7 +122,7 @@ export const MacroManager: React.FC<MacroManagerProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={isVi ? 'Tìm từ gõ tắt...' : 'Search macros...'}
-            className="w-full h-8 pl-8 pr-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F766E]"
+            className="w-full h-8 pl-8 pr-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#1D4ED8]"
           />
         </div>
         <div className="text-xs text-slate-500 tabular-nums whitespace-nowrap">
@@ -154,10 +154,10 @@ export const MacroManager: React.FC<MacroManagerProps> = ({
                       type="checkbox"
                       checked={m.enabled}
                       onChange={() => onToggleMacro(m.id)}
-                      className="w-3.5 h-3.5 accent-[#0F766E] cursor-pointer"
+                      className="w-3.5 h-3.5 accent-[#1D4ED8] cursor-pointer"
                     />
                   </td>
-                  <td className="py-2 px-3 font-mono font-semibold text-[#0F766E]">{m.trigger}</td>
+                  <td className="py-2 px-3 font-mono font-semibold text-[#1D4ED8]">{m.trigger}</td>
                   <td className={`py-2 px-3 ${m.enabled ? 'text-slate-900' : 'text-slate-400 line-through'}`}>
                     {m.replacement}
                   </td>

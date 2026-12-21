@@ -20,6 +20,8 @@ import { WordMemoryPanel } from './components/WordMemoryPanel';
 import { CharsetConverter } from './components/CharsetConverter';
 import { Taskbar } from './components/Taskbar';
 import { GuideModal } from './components/GuideModal';
+import { BrandKitPanel } from './components/BrandKitPanel';
+import { BrandMark } from './components/BrandMark';
 
 const STORAGE_KEYS = {
   settings: 'netviet_settings_v1',
@@ -62,7 +64,7 @@ export default function App() {
   });
 
   const [panelVisible, setPanelVisible] = useState<boolean>(() => settings.openDialogOnStart);
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('editor');
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>('brand');
   const [guideOpen, setGuideOpen] = useState<boolean>(false);
   const [latestFeedback, setLatestFeedback] = useState<ImeFeedback | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
@@ -290,14 +292,16 @@ export default function App() {
     { id: 'memory', label: t.tabMemory },
     { id: 'macros', label: t.tabMacros },
     { id: 'converter', label: t.tabConverter },
+    { id: 'brand', label: t.tabBrand },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8FA] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
       {/* Compact 3-Zone Top Bar */}
       <header className="sticky top-0 z-30 h-11 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 px-4 flex items-center justify-between gap-6">
-        <span className="font-display text-sm font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0">
-          {t.appName}
+        <span className="inline-flex items-center gap-2 font-display text-sm font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0">
+          <BrandMark variant="logo" size={20} />
+          <span>{t.appName}</span>
         </span>
 
         <nav
@@ -312,12 +316,12 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative h-11 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  active ? 'text-[#0F766E] font-semibold' : 'text-slate-500 hover:text-slate-900'
+                  active ? 'text-[#1D4ED8] font-semibold' : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 {tab.label}
                 {active && (
-                  <span className="absolute bottom-0 inset-x-0 h-[2px] bg-[#0F766E] rounded-t-full" />
+                  <span className="absolute bottom-0 inset-x-0 h-[2px] bg-[#1D4ED8] rounded-t-full" />
                 )}
               </button>
             );
@@ -328,7 +332,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setPanelVisible((v) => !v)}
-            className="h-7 px-3 rounded-lg text-[11px] font-semibold bg-[#0F766E] text-white hover:bg-[#115E59] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="h-7 px-3 rounded-lg text-[11px] font-semibold bg-[#1D4ED8] text-white hover:bg-[#1E40AF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {panelVisible
               ? isVi
@@ -405,6 +409,8 @@ export default function App() {
             {activeTab === 'converter' && (
               <CharsetConverter isVi={isVi} defaultSourceText={editorText} />
             )}
+
+            {activeTab === 'brand' && <BrandKitPanel isVi={isVi} />}
           </section>
         </div>
       </main>

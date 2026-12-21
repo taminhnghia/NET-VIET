@@ -80,11 +80,11 @@ export const WordMemoryPanel: React.FC<WordMemoryPanelProps> = ({
                 ? 'Thêm cụm từ hay dùng (vd: Trân trọng kính chào)...'
                 : 'Add frequent phrase (e.g. Trân trọng kính chào)...'
             }
-            className="flex-1 h-9 px-3 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600/25 focus:border-[#0F766E]"
+            className="flex-1 h-9 px-3 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/25 focus:border-[#1D4ED8]"
           />
           <button
             type="submit"
-            className="h-9 px-4 rounded-lg bg-[#0F766E] text-white text-xs font-semibold hover:bg-[#115E59] transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="h-9 px-4 rounded-lg bg-[#1D4ED8] text-white text-xs font-semibold hover:bg-[#1E40AF] transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{isVi ? 'Lưu từ' : 'Save'}</span>
@@ -101,7 +101,7 @@ export const WordMemoryPanel: React.FC<WordMemoryPanelProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={isVi ? 'Lọc từ đã nhớ...' : 'Filter remembered words...'}
-            className="w-full h-8 pl-8 pr-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F766E]"
+            className="w-full h-8 pl-8 pr-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-[#1D4ED8]"
           />
         </div>
 
@@ -148,7 +148,7 @@ export const WordMemoryPanel: React.FC<WordMemoryPanelProps> = ({
                       title={entry.pinned ? (isVi ? 'Bỏ ghim' : 'Unpin') : isVi ? 'Ghim ưu tiên' : 'Pin'}
                       className={`p-1 rounded transition-colors cursor-pointer ${
                         entry.pinned
-                          ? 'text-[#0F766E] bg-teal-50 hover:bg-teal-100'
+                          ? 'text-[#1D4ED8] bg-blue-50 hover:bg-blue-100'
                           : 'text-slate-300 hover:text-slate-600 hover:bg-slate-100'
                       }`}
                     >
