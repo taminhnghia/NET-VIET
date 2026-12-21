@@ -36,7 +36,6 @@ jobs:
           else
             RAW_VER="$(node -p "require('./package.json').version")"
           fi
-          # Convert semver (e.g. 1.2.3) -> Android integer versionCode (10203)
           IFS='.' read -r MAJOR MINOR PATCH <<< "${RAW_VER%%-*}"
           MAJOR=${MAJOR:-1}; MINOR=${MINOR:-0}; PATCH=${PATCH:-0}
           VERSION_CODE=$(( MAJOR * 10000 + MINOR * 100 + PATCH ))
@@ -56,14 +55,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Apply version to package.json
         shell: bash
         run: npm version "${{ needs.resolve-version.outputs.version }}" --no-git-tag-version --allow-same-version
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build web bundle
         shell: bash
@@ -73,7 +71,7 @@ jobs:
         run: npm run build
 
       - name: Install Electron & icon tools
-        run: npm install --no-save electron electron-builder sharp
+        run: npm install --no-save --legacy-peer-deps electron electron-builder sharp
 
       - name: Generate unified brand icons
         run: node scripts/generate-icons.mjs
@@ -104,13 +102,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Apply version to package.json
         run: npm version "${{ needs.resolve-version.outputs.version }}" --no-git-tag-version --allow-same-version
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build web bundle
         env:
@@ -119,7 +116,7 @@ jobs:
         run: npm run build
 
       - name: Install Electron & icon tools
-        run: npm install --no-save electron electron-builder sharp
+        run: npm install --no-save --legacy-peer-deps electron electron-builder sharp
 
       - name: Generate unified brand icons
         run: node scripts/generate-icons.mjs
@@ -150,7 +147,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Setup Java 21 (Temurin)
         uses: actions/setup-java@v4
@@ -162,7 +158,7 @@ jobs:
         run: npm version "${{ needs.resolve-version.outputs.version }}" --no-git-tag-version --allow-same-version
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build web bundle
         env:
@@ -171,7 +167,7 @@ jobs:
         run: npm run build
 
       - name: Install Capacitor & icon tools
-        run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android sharp
+        run: npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android sharp
 
       - name: Generate unified brand icons
         run: node scripts/generate-icons.mjs
@@ -185,8 +181,13 @@ jobs:
 
       - name: Stamp Android versionName and versionCode
         run: |
-          sed -i 's/versionName "[^"]*"/versionName "${{ needs.resolve-version.outputs.version }}"/g' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode ${{ needs.resolve-version.outputs.version_code }}/g' android/app/build.gradle
+          if [ -f "android/app/build.gradle" ]; then
+            sed -i 's/versionName "[^"]*"/versionName "${{ needs.resolve-version.outputs.version }}"/g' android/app/build.gradle
+            sed -i 's/versionCode [0-9]*/versionCode ${{ needs.resolve-version.outputs.version_code }}/g' android/app/build.gradle
+          elif [ -f "android/app/build.gradle.kts" ]; then
+            sed -i 's/versionName = "[^"]*"/versionName = "${{ needs.resolve-version.outputs.version }}"/g' android/app/build.gradle.kts
+            sed -i 's/versionCode = [0-9]*/versionCode = ${{ needs.resolve-version.outputs.version_code }}/g' android/app/build.gradle.kts
+          fi
 
       - name: Apply unified launcher icons to Android
         run: |
